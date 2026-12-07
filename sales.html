@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Mobile (Box Pack) Sale</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      margin: 0;
+      padding: 14px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .nav a {
+      text-decoration: none;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .nav a.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 800; }
+    .sub { color: #64748b; font-size: 12.5px; margin-top: 4px; }
+    .shop-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .shop-box label {
+      margin-top: 0;
+      color: #1e3a8a;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 10px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px 11px;
+      margin-top: 4px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #1d4ed8;
+      background: #ffffff;
+    }
+    textarea { min-height: 62px; resize: vertical; }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    button, .wa-link {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-primary { flex: 1; background: #1d4ed8; color: #ffffff; }
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    .btn-wa, .wa-link { background: #16a34a; color: #ffffff; }
+    #statusMsg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 18px;
+    }
+    .ok { color: #15803d; }
+    .err { color: #dc2626; }
+    .sale-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+    .sale-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sale-title { font-weight: 800; font-size: 15px; }
+    .price-tag {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .sale-meta {
+      font-size: 12.5px;
+      color: #334155;
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .wa-link { padding: 7px 11px; font-size: 12px; border-radius: 8px; }
+    .del-btn {
+      padding: 7px 11px;
+      font-size: 12px;
+      background: #fee2e2;
+      color: #b91c1c;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a href="index.html">Records</a>
+      <a href="new-sales.html" class="active">New Mobile Sale</a>
+      <a href="used-mobiles.html">Used Mobile</a>
+      <a href="claim.html">Claims</a>
+    </div>
+
+    <div class="card">
+      <h1>New Mobile (Box Pack) Sale</h1>
+      <div class="sub">Dabba pack mobile sale entry aur customer ko WhatsApp receipt</div>
+
+      <div class="shop-box">
+        <div class="grid-2">
+          <div>
+            <label for="shopName">SHOP NAME</label>
+            <input type="text" id="shopName" placeholder="e.g. Al-Madina Mobile Shop" />
+          </div>
+          <div>
+            <label for="shopPhone">SHOP CONTACT NUMBER</label>
+            <input type="tel" id="shopPhone" placeholder="e.g. 0300-1234567" />
+          </div>
+        </div>
+      </div>
+
+      <form id="newSaleForm">
+        <div class="grid-2">
+          <div>
+            <label for="saleDate">DATE</label>
+            <input type="date" id="saleDate" required />
+          </div>
+          <div>
+            <label for="customerName">CUSTOMER NAME</label>
+            <input type="text" id="customerName" placeholder="Customer Full Name" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="customerPhone">CUSTOMER WHATSAPP / PHONE</label>
+            <input type="tel" id="customerPhone" placeholder="03XX-XXXXXXX" required />
+          </div>
+          <div>
+            <label for="mobileModel">MOBILE MODEL (BOX PACK)</label>
+            <input type="text" id="mobileModel" placeholder="e.g. Oppo A3 / Redmi Note 14" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="imei1">IMEI : 1</label>
+            <input type="text" id="imei1" placeholder="15-digit IMEI 1" required />
+          </div>
+          <div>
+            <label for="imei2">IMEI : 2</label>
+            <input type="text" id="imei2" placeholder="15-digit IMEI 2 (optional)" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="salePrice">SALE PRICE (RS)</label>
+            <input type="number" id="salePrice" placeholder="e.g. 48500" required />
+          </div>
+          <div>
+            <label for="warrantyInfo">WARRANTY / BOX DETAILS</label>
+            <input type="text" id="warrantyInfo" placeholder="e.g. 1 Year Official Warranty, Sealed Box" />
+          </div>
+        </div>
+
+        <label for="notes">EXTRA NOTES</label>
+        <textarea id="notes" placeholder="Color, PTA/Official status, accessories..."></textarea>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-primary" id="saveSaleBtn">Save New Sale</button>
+          <button type="button" class="btn-wa" id="waPreviewBtn">WhatsApp Receipt</button>
+          <button type="button" class="btn-secondary" id="clearBtn">Clear</button>
+        </div>
+        <div id="statusMsg"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h1>New Mobile Sales History</h1>
+      <div class="sub">Kisi bhi sale par tap kar ke WhatsApp receipt bhejein</div>
+      <input type="text" id="searchBox" placeholder="Search by customer, model, or IMEI..." />
+      <div id="salesList"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAgKG7tm56FXErAe917DMl64TIs5KOlbnk",
+      authDomain: "al-imran-mobile-shop.firebaseapp.com",
+      projectId: "al-imran-mobile-shop",
+      storageBucket: "al-imran-mobile-shop.firebasestorage.app",
+      messagingSenderId: "907743271944",
+      appId: "1:907743271944:web:a2509fd15c1c8da99c85bd",
+      measurementId: "G-4LSSHCN4VY"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const colRef = collection(db, "mobile_new_sales");
+
+    const SHOP_NAME_KEY = "mobile_shop_name_v1";
+    const SHOP_PHONE_KEY = "mobile_shop_phone_v1";
+
+    const shopNameInput = document.getElementById("shopName");
+    const shopPhoneInput = document.getElementById("shopPhone");
+
+    shopNameInput.value = localStorage.getItem(SHOP_NAME_KEY) || "Mobile Shop";
+    shopPhoneInput.value = localStorage.getItem(SHOP_PHONE_KEY) || "";
+
+    shopNameInput.addEventListener("input", () => {
+      localStorage.setItem(SHOP_NAME_KEY, shopNameInput.value.trim() || "Mobile Shop");
+    });
+
+    shopPhoneInput.addEventListener("input", () => {
+      localStorage.setItem(SHOP_PHONE_KEY, shopPhoneInput.value.trim());
+    });
+
+    const dateEl = document.getElementById("saleDate");
+    dateEl.value = new Date().toISOString().split("T")[0];
+
+    let allSales = [];
+
+    function setStatus(msg, isError = false) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      el.className = isError ? "err" : "ok";
+    }
+
+    function formatWaPhone(raw) {
+      let digits = String(raw || "").replace(/\D/g, "");
+      if (digits.startsWith("00")) digits = digits.slice(2);
+      if (digits.startsWith("0") && digits.length === 11) {
+        digits = "92" + digits.slice(1);
+      } else if (digits.length === 10 && digits.startsWith("3")) {
+        digits = "92" + digits;
+      }
+      return digits;
+    }
+
+    function buildReceiptText(item) {
+      const shop = (shopNameInput.value || item.shopName || "Mobile Shop").trim();
+      const shopContact = (shopPhoneInput.value || item.shopPhone || "").trim();
+      const lines = [`*${shop} — NEW MOBILE RECEIPT*`];
+      if (shopContact) lines.push(`Shop Contact: ${shopContact}`);
+      lines.push(
+        `Date: ${item.date || ""}`,
+        `Customer: ${item.customerName || ""}`,
+        `Phone: ${item.customerPhone || ""}`,
+        `Model: ${item.mobileModel || ""} (Box Pack)`,
+        `IMEI 1: ${item.imei1 || ""}`
+      );
+      if (item.imei2) lines.push(`IMEI 2: ${item.imei2}`);
+      if (item.salePrice) lines.push(`Price: Rs ${Number(item.salePrice).toLocaleString()}`);
+      if (item.warrantyInfo) lines.push(`Warranty/Box: ${item.warrantyInfo}`);
+      if (item.notes) lines.push(`Notes: ${item.notes}`);
+      lines.push("Thank you for shopping with us!");
+      return lines.join("\n");
+    }
+
+    function getWhatsAppUrl(item) {
+      const phone = formatWaPhone(item.customerPhone);
+      const text = encodeURIComponent(buildReceiptText(item));
+      return phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function renderSales(filterText = "") {
+      const listEl = document.getElementById("salesList");
+      const q = filterText.trim().toLowerCase();
+
+      const filtered = allSales.filter((s) => {
+        if (!q) return true;
+        return (
+          (s.customerName || "").toLowerCase().includes(q) ||
+          (s.mobileModel || "").toLowerCase().includes(q) ||
+          (s.imei1 || "").toLowerCase().includes(q) ||
+          (s.imei2 || "").toLowerCase().includes(q) ||
+          (s.customerPhone || "").toLowerCase().includes(q)
+        );
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="sub">Koi new sale record nahi mila.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((s) => `
+        <div class="sale-item">
+          <div class="sale-top">
+            <div class="sale-title">${escapeHtml(s.mobileModel || "")} — ${escapeHtml(s.customerName || "")}</div>
+            <span class="price-tag">Rs ${Number(s.salePrice || 0).toLocaleString()}</span>
+          </div>
+          <div class="sale-meta">
+            <strong>Date:</strong> ${escapeHtml(s.date || "")} | <strong>Phone:</strong> ${escapeHtml(s.customerPhone || "")}<br/>
+            <strong>IMEI 1:</strong> ${escapeHtml(s.imei1 || "")}${s.imei2 ? ` | <strong>IMEI 2:</strong> ${escapeHtml(s.imei2)}` : ""}<br/>
+            ${s.warrantyInfo ? `<strong>Warranty/Box:</strong> ${escapeHtml(s.warrantyInfo)}<br/>` : ""}
+            ${s.notes ? `<strong>Notes:</strong> ${escapeHtml(s.notes)}` : ""}
+          </div>
+          <div class="actions">
+            <a class="wa-link" href="${getWhatsAppUrl(s)}" target="_blank" rel="noopener">Send WhatsApp Receipt</a>
+            ${s.id ? `<button type="button" class="del-btn" data-id="${s.id}">Delete</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+
+      listEl.querySelectorAll(".del-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-id");
+          try {
+            await deleteDoc(doc(db, "mobile_new_sales", id));
+            allSales = allSales.filter((x) => x.id !== id);
+            renderSales(document.getElementById("searchBox").value);
+            setStatus("New sale record delete ho gaya.");
+          } catch (err) {
+            setStatus("Delete nahi ho saka: " + err.message, true);
+          }
+        });
+      });
+    }
+
+    async function loadSales() {
+      try {
+        const snap = await getDocs(query(colRef, orderBy("createdAt", "desc")));
+        allSales = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderSales(document.getElementById("searchBox").value);
+      } catch (err) {
+        setStatus("Load karne mein masla: " + err.message, true);
+      }
+    }
+
+    function readFormData() {
+      return {
+        shopName: shopNameInput.value.trim() || "Mobile Shop",
+        shopPhone: shopPhoneInput.value.trim(),
+        date: dateEl.value,
+        customerName: document.getElementById("customerName").value.trim(),
+        customerPhone: document.getElementById("customerPhone").value.trim(),
+        mobileModel: document.getElementById("mobileModel").value.trim(),
+        imei1: document.getElementById("imei1").value.trim(),
+        imei2: document.getElementById("imei2").value.trim(),
+        salePrice: Number(document.getElementById("salePrice").value || 0),
+        warrantyInfo: document.getElementById("warrantyInfo").value.trim(),
+        notes: document.getElementById("notes").value.trim()
+      };
+    }
+
+    document.getElementById("waPreviewBtn").addEventListener("click", () => {
+      const data = readFormData();
+      if (!data.mobileModel && !data.customerName) {
+        setStatus("Pehle customer ya mobile model likhein.", true);
+        return;
+      }
+      window.open(getWhatsAppUrl(data), "_blank", "noopener");
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      document.getElementById("newSaleForm").reset();
+      dateEl.value = new Date().toISOString().split("T")[0];
+      setStatus("Form clear kar diya gaya.");
+    });
+
+    document.getElementById("searchBox").addEventListener("input", (e) => {
+      renderSales(e.target.value);
+    });
+
+    document.getElementById("newSaleForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("saveSaleBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      setStatus("");
+
+      const payload = { ...readFormData(), createdAt: Date.now() };
+      try {
+        const ref = await addDoc(colRef, payload);
+        allSales = [{ id: ref.id, ...payload }, ...allSales];
+        renderSales(document.getElementById("searchBox").value);
+        document.getElementById("newSaleForm").reset();
+        dateEl.value = new Date().toISOString().split("T")[0];
+        setStatus("New sale save ho gayi! Neeche list se WhatsApp receipt bhej sakte hain.");
+      } catch (err) {
+        setStatus("Save nahi ho saka: " + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save New Sale";
+      }
+    });
+
+    loadSales();
+  </script>
+</body>
+</html>

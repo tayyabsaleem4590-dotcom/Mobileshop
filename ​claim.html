@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Claims</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      margin: 0;
+      padding: 14px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .nav a {
+      text-decoration: none;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .nav a.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+    .logout-btn {
+      margin-left: auto;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .brand-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.18);
+    }
+    .brand-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .brand-name {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      word-break: break-word;
+    }
+    .brand-meta {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #e2e8f0;
+      line-height: 1.4;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 800; }
+    h2 { margin: 0; font-size: 17px; font-weight: 800; }
+    .sub { color: #64748b; font-size: 12.5px; margin-top: 4px; }
+    .acct-pill {
+      display: inline-block;
+      margin-top: 8px;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .brand-name { font-size: 22px; }
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 10px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 11px;
+      margin-top: 4px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #1d4ed8;
+      background: #ffffff;
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    button, .wa-link {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-primary { flex: 1; background: #1d4ed8; color: #ffffff; }
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    #statusMsg, #loginMsg, #acctMsg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 18px;
+      line-height: 1.4;
+    }
+    .ok { color: #15803d; }
+    .err { color: #dc2626; }
+    .claim-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+    .claim-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .claim-title { font-weight: 800; font-size: 15px; }
+    .status-badge {
+      background: #fef08a;
+      color: #854d0e;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .status-badge.done {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .claim-meta {
+      font-size: 12.5px;
+      color: #334155;
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .quick-status {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+    }
+    .quick-status select {
+      width: auto;
+      min-width: 155px;
+      padding: 6px 9px;
+      font-size: 12px;
+      margin-top: 0;
+      background: #ffffff;
+    }
+    .upd-btn, .edit-btn, .wa-link, .del-btn {
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .upd-btn { background: #1d4ed8; color: #ffffff; }
+    .edit-btn { background: #e0e7ff; color: #1e3a8a; }
+    .wa-link { background: #16a34a; color: #ffffff; }
+    .del-btn { background: #fee2e2; color: #b91c1c; }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a href="index.html">Records</a>
+      <a href="new-sales.html">New Mobile Sale</a>
+      <a href="used-mobiles.html">Used Mobile</a>
+      <a href="claim.html" class="active">Claims</a>
+      <button type="button" class="logout-btn hidden" id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="brand-banner">
+      <div class="brand-tag">Warranty &amp; Service Center</div>
+      <div class="brand-name" id="bannerShopName">Mobile Shop</div>
+      <div class="brand-meta" id="bannerShopMeta">Shop details sync automatically with sales pages</div>
+    </div>
+
+    <!-- Login Card -->
+    <div class="card" id="loginCard">
+      <h1>Shop Staff Login</h1>
+      <div class="sub">Sign in with your authorized email and password to access claims</div>
+      <form id="loginForm">
+        <label for="loginEmail">EMAIL ADDRESS</label>
+        <input type="email" id="loginEmail" placeholder="e.g. admin@schooltest.com" required />
+
+        <label for="loginPassword">PASSWORD</label>
+        <input type="password" id="loginPassword" placeholder="Enter password" required />
+
+        <div class="btn-row">
+          <button type="submit" class="btn-primary" id="loginBtn">Sign In</button>
+        </div>
+        <div id="loginMsg"></div>
+      </form>
+    </div>
+
+    <!-- Protected Claims Content -->
+    <div id="protectedSection" class="hidden">
+      <div class="card">
+        <h1>Company Claims</h1>
+        <div class="sub">Separate warranty and service center claim records with status updates</div>
+
+        <form id="claimForm">
+          <div class="grid-2">
+            <div>
+              <label for="claimDate">CLAIM DATE</label>
+              <input type="date" id="claimDate" required />
+            </div>
+            <div>
+              <label for="claimStatus">CLAIM STATUS</label>
+              <select id="claimStatus">
+                <option value="In Service">In Service</option>
+                <option value="Pending">Pending</option>
+                <option value="Returned / Done">Returned / Done</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="customerName">CUSTOMER NAME</label>
+              <input type="text" id="customerName" placeholder="Customer Full Name" required />
+            </div>
+            <div>
+              <label for="customerPhone">PHONE NUMBER</label>
+              <input type="tel" id="customerPhone" placeholder="03XX-XXXXXXX" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="mobileModel">MOBILE MODEL</label>
+              <input type="text" id="mobileModel" placeholder="e.g. Tecno Spark / Oppo" required />
+            </div>
+            <div>
+              <label for="slipNo">CLAIM / WARRANTY SLIP NO.</label>
+              <input type="text" id="slipNo" placeholder="Service center / token #" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="imei1">IMEI : 1</label>
+              <input type="text" id="imei1" placeholder="15-digit IMEI 1" required />
+            </div>
+            <div>
+              <label for="imei2">IMEI : 2</label>
+              <input type="text" id="imei2" placeholder="15-digit IMEI 2 (optional)" />
+            </div>
+          </div>
+
+          <label for="companyDistributor">COMPANY / DISTRIBUTOR</label>
+          <input type="text" id="companyDistributor" placeholder="Brand service center or distributor name" />
+
+          <label for="issueDetails">FAULT / CLAIM DETAILS &amp; ACCESSORIES</label>
+          <textarea id="issueDetails" placeholder="Fault/issue, warranty date, box/charger/cable given..."></textarea>
+
+          <div class="btn-row">
+            <button type="submit" class="btn-primary" id="saveClaimBtn">Save Claim</button>
+            <button type="button" class="btn-secondary" id="clearBtn">Clear</button>
+          </div>
+          <div id="statusMsg"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h1>Saved Claims</h1>
+        <div class="sub">Update claim status, edit records, or send WhatsApp status</div>
+        <input type="text" id="searchClaim" placeholder="Search claims..." />
+        <div id="claimsList"></div>
+      </div>
+
+      <!-- Account Email & Password Settings -->
+      <div class="card">
+        <h2>Account Security (Change Email / Password)</h2>
+        <div class="sub">Enter your current password to update login email or password</div>
+        <div class="acct-pill" id="activeUserEmail">Signed in account: -</div>
+
+        <label for="currentPassInput">CURRENT PASSWORD</label>
+        <input type="password" id="currentPassInput" placeholder="Enter current password" />
+
+        <div class="grid-2">
+          <div>
+            <label for="newEmailInput">NEW EMAIL ADDRESS</label>
+            <input type="email" id="newEmailInput" placeholder="new-email@example.com" />
+          </div>
+          <div>
+            <label for="newPassInput">NEW PASSWORD (MIN 6 CHARS)</label>
+            <input type="password" id="newPassInput" placeholder="Enter new password" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="changeEmailBtn">Update Email</button>
+          <button type="button" class="btn-secondary" id="changePassBtn">Update Password</button>
+        </div>
+        <div id="acctMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+      EmailAuthProvider,
+      reauthenticateWithCredential,
+      verifyBeforeUpdateEmail,
+      updatePassword
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, getDocs, updateDoc, deleteDoc, doc, query, orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAgKG7tm56FXErAe917DMl64TIs5KOlbnk",
+      authDomain: "al-imran-mobile-shop.firebaseapp.com",
+      projectId: "al-imran-mobile-shop",
+      storageBucket: "al-imran-mobile-shop.firebasestorage.app",
+      messagingSenderId: "907743271944",
+      appId: "1:907743271944:web:a2509fd15c1c8da99c85bd",
+      measurementId: "G-4LSSHCN4VY"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const colRef = collection(db, "mobile_company_claims");
+
+    const SHOP_NAME_KEY = "mobile_shop_name_v1";
+    const SHOP_PHONE_KEY = "mobile_shop_phone_v1";
+    const SHOP_ADDRESS_KEY = "mobile_shop_address_v1";
+
+    const shopName = (localStorage.getItem(SHOP_NAME_KEY) || "Mobile Shop").trim();
+    const shopPhone = (localStorage.getItem(SHOP_PHONE_KEY) || "").trim();
+    const shopAddress = (localStorage.getItem(SHOP_ADDRESS_KEY) || "").trim();
+
+    document.getElementById("bannerShopName").textContent = shopName;
+    const bannerParts = [];
+    if (shopPhone) bannerParts.push(`Contact: ${shopPhone}`);
+    if (shopAddress) bannerParts.push(`Address: ${shopAddress}`);
+    document.getElementById("bannerShopMeta").textContent =
+      bannerParts.length ? bannerParts.join("  •  ") : "Set shop contact and address on New or Used Mobile page";
+
+    const dateEl = document.getElementById("claimDate");
+    dateEl.value = new Date().toISOString().split("T")[0];
+
+    const loginCard = document.getElementById("loginCard");
+    const protectedSection = document.getElementById("protectedSection");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const loginMsg = document.getElementById("loginMsg");
+    const acctMsg = document.getElementById("acctMsg");
+    const activeUserEmailEl = document.getElementById("activeUserEmail");
+
+    let allClaims = [];
+    let editingId = null;
+
+    function setStatus(msg, isError = false) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      el.className = isError ? "err" : "ok";
+    }
+
+    function setLoginMsg(msg, isError = false) {
+      loginMsg.textContent = msg;
+      loginMsg.className = isError ? "err" : "ok";
+    }
+
+    function setAcctMsg(msg, isError = false) {
+      acctMsg.textContent = msg;
+      acctMsg.className = isError ? "err" : "ok";
+    }
+
+    function resetFormMode() {
+      editingId = null;
+      document.getElementById("claimForm").reset();
+      dateEl.value = new Date().toISOString().split("T")[0];
+      document.getElementById("saveClaimBtn").textContent = "Save Claim";
+    }
+
+    function formatWaPhone(raw) {
+      let digits = String(raw || "").replace(/\D/g, "");
+      if (digits.startsWith("00")) digits = digits.slice(2);
+      if (digits.startsWith("0") && digits.length === 11) {
+        digits = "92" + digits.slice(1);
+      } else if (digits.length === 10 && digits.startsWith("3")) {
+        digits = "92" + digits;
+      }
+      return digits;
+    }
+
+    function getClaimWhatsAppUrl(c) {
+      const phone = formatWaPhone(c.customerPhone);
+      const lines = [`*${shopName.toUpperCase()} — CLAIM STATUS UPDATE*`];
+      if (shopPhone) lines.push(`Shop Contact: ${shopPhone}`);
+      if (shopAddress) lines.push(`Shop Address: ${shopAddress}`);
+      lines.push(
+        `Customer: ${c.customerName || ""}`,
+        `Model: ${c.mobileModel || ""}`,
+        `IMEI 1: ${c.imei1 || ""}`,
+        `Slip #: ${c.slipNo || ""}`,
+        `Current Status: ${c.claimStatus || "In Service"}`
+      );
+      if (c.issueDetails) lines.push(`Details: ${c.issueDetails}`);
+      lines.push(`Thank you for contacting ${shopName}.`);
+      const text = encodeURIComponent(lines.join("\n"));
+      return phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function startEditClaim(c) {
+      editingId = c.id;
+      dateEl.value = c.date || new Date().toISOString().split("T")[0];
+      document.getElementById("claimStatus").value = c.claimStatus || "In Service";
+      document.getElementById("customerName").value = c.customerName || "";
+      document.getElementById("customerPhone").value = c.customerPhone || "";
+      document.getElementById("mobileModel").value = c.mobileModel || "";
+      document.getElementById("slipNo").value = c.slipNo || "";
+      document.getElementById("imei1").value = c.imei1 || "";
+      document.getElementById("imei2").value = c.imei2 || "";
+      document.getElementById("companyDistributor").value = c.companyDistributor || "";
+      document.getElementById("issueDetails").value = c.issueDetails || "";
+      document.getElementById("saveClaimBtn").textContent = "Update Claim";
+      setStatus("Editing claim record. Update fields and tap Update Claim.");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderClaims(filterText = "") {
+      const listEl = document.getElementById("claimsList");
+      const q = filterText.trim().toLowerCase();
+
+      const filtered = allClaims.filter((c) => {
+        if (!q) return true;
+        return (
+          (c.customerName || "").toLowerCase().includes(q) ||
+          (c.mobileModel || "").toLowerCase().includes(q) ||
+          (c.slipNo || "").toLowerCase().includes(q) ||
+          (c.imei1 || "").toLowerCase().includes(q) ||
+          (c.imei2 || "").toLowerCase().includes(q) ||
+          (c.customerPhone || "").toLowerCase().includes(q) ||
+          (c.companyDistributor || "").toLowerCase().includes(q) ||
+          (c.claimStatus || "").toLowerCase().includes(q)
+        );
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="sub">No claim records found.</div>`;
+        return;
+      }
+
+      const statuses = ["In Service", "Pending", "Returned / Done"];
+
+      listEl.innerHTML = filtered.map((c, idx) => {
+        const curStatus = c.claimStatus || "In Service";
+        const isDone = curStatus === "Returned / Done";
+        return `
+          <div class="claim-item">
+            <div class="claim-top">
+              <div class="claim-title">${escapeHtml(c.mobileModel || "")} — ${escapeHtml(c.customerName || "")}</div>
+              <span class="status-badge ${isDone ? "done" : ""}">${escapeHtml(curStatus)}</span>
+            </div>
+            <div class="claim-meta">
+              <strong>Date:</strong> ${escapeHtml(c.date || "")} | <strong>Phone:</strong> ${escapeHtml(c.customerPhone || "")}<br/>
+              <strong>Slip #:</strong> ${escapeHtml(c.slipNo || "")} | <strong>IMEI 1:</strong> ${escapeHtml(c.imei1 || "")}${c.imei2 ? ` | <strong>IMEI 2:</strong> ${escapeHtml(c.imei2)}` : ""}<br/>
+              ${c.companyDistributor ? `<strong>Company/Distributor:</strong> ${escapeHtml(c.companyDistributor)}<br/>` : ""}
+              ${c.issueDetails ? `<strong>Details:</strong> ${escapeHtml(c.issueDetails)}` : ""}
+            </div>
+            ${c.id ? `
+              <div class="quick-status">
+                <select class="status-select" data-id="${c.id}">
+                  ${statuses.map((st) => `<option value="${st}" ${curStatus === st ? "selected" : ""}>${st}</option>`).join("")}
+                </select>
+                <button type="button" class="upd-btn" data-id="${c.id}">Update Status</button>
+              </div>
+            ` : ""}
+            <div class="actions">
+              <button type="button" class="edit-btn" data-index="${idx}">Edit</button>
+              <a class="wa-link" href="${getClaimWhatsAppUrl(c)}" target="_blank" rel="noopener">WhatsApp Status</a>
+              ${c.id ? `<button type="button" class="del-btn" data-id="${c.id}">Delete</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".upd-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-id");
+          const sel = listEl.querySelector(`.status-select[data-id="${id}"]`);
+          const nextStatus = sel ? sel.value : "In Service";
+          try {
+            await updateDoc(doc(db, "mobile_company_claims", id), { claimStatus: nextStatus });
+            allClaims = allClaims.map((x) => (x.id === id ? { ...x, claimStatus: nextStatus } : x));
+            renderClaims(document.getElementById("searchClaim").value);
+            setStatus(`Claim status updated to "${nextStatus}".`);
+          } catch (err) {
+            setStatus("Failed to update status: " + err.message, true);
+          }
+        });
+      });
+
+      listEl.querySelectorAll(".edit-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-index"));
+          if (filtered[idx]) startEditClaim(filtered[idx]);
+        });
+      });
+
+      listEl.querySelectorAll(".del-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-id");
+          try {
+            await deleteDoc(doc(db, "mobile_company_claims", id));
+            allClaims = allClaims.filter((x) => x.id !== id);
+            if (editingId === id) resetFormMode();
+            renderClaims(document.getElementById("searchClaim").value);
+            setStatus("Claim record deleted.");
+          } catch (err) {
+            setStatus("Failed to delete: " + err.message, true);
+          }
+        });
+      });
+    }
+
+    async function loadClaims() {
+      try {
+        const snap = await getDocs(query(colRef, orderBy("createdAt", "desc")));
+        allClaims = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderClaims(document.getElementById("searchClaim").value);
+      } catch (err) {
+        setStatus("Failed to load claims: " + err.message, true);
+      }
+    }
+
+    async function reauthCurrentUser(currentPassword) {
+      const user = auth.currentUser;
+      if (!user || !user.email) throw new Error("No signed-in user found.");
+      if (!currentPassword) throw new Error("Please enter your current password first.");
+      const cred = EmailAuthProvider.credential(user.email, currentPassword);
+      await reauthenticateWithCredential(user, cred);
+      return user;
+    }
+
+    document.getElementById("changeEmailBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("changeEmailBtn");
+      const currentPass = document.getElementById("currentPassInput").value;
+      const newEmail = document.getElementById("newEmailInput").value.trim();
+
+      if (!newEmail) {
+        setAcctMsg("Please enter a new email address.", true);
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Updating Email...";
+      setAcctMsg("");
+
+      try {
+        const user = await reauthCurrentUser(currentPass);
+        await verifyBeforeUpdateEmail(user, newEmail);
+        document.getElementById("currentPassInput").value = "";
+        document.getElementById("newEmailInput").value = "";
+        setAcctMsg(
+          `Verification link sent to ${newEmail}. Please confirm it from the new inbox to complete the email change.`
+        );
+      } catch (err) {
+        setAcctMsg("Email update failed: " + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Update Email";
+      }
+    });
+
+    document.getElementById("changePassBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("changePassBtn");
+      const currentPass = document.getElementById("currentPassInput").value;
+      const newPass = document.getElementById("newPassInput").value;
+
+      if (!newPass || newPass.length < 6) {
+        setAcctMsg("New password must be at least 6 characters long.", true);
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Updating Password...";
+      setAcctMsg("");
+
+      try {
+        const user = await reauthCurrentUser(currentPass);
+        await updatePassword(user, newPass);
+        document.getElementById("currentPassInput").value = "";
+        document.getElementById("newPassInput").value = "";
+        setAcctMsg("Password updated successfully!");
+      } catch (err) {
+        setAcctMsg("Password update failed: " + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Update Password";
+      }
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const loginBtn = document.getElementById("loginBtn");
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Signing In...";
+      setLoginMsg("");
+
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        setLoginMsg("Signed in successfully.");
+      } catch (err) {
+        setLoginMsg("Login failed: " + err.message, true);
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Sign In";
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+        allClaims = [];
+        document.getElementById("claimsList").innerHTML = "";
+        setAcctMsg("");
+        resetFormMode();
+        setLoginMsg("Signed out.");
+      } catch (err) {
+        setStatus("Sign out error: " + err.message, true);
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        loginCard.classList.add("hidden");
+        protectedSection.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        activeUserEmailEl.textContent = `Signed in account: ${user.email || "Staff User"}`;
+        loadClaims();
+      } else {
+        loginCard.classList.remove("hidden");
+        protectedSection.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        activeUserEmailEl.textContent = "Signed in account: -";
+      }
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      resetFormMode();
+      setStatus("Form cleared.");
+    });
+
+    document.getElementById("searchClaim").addEventListener("input", (e) => {
+      renderClaims(e.target.value);
+    });
+
+    document.getElementById("claimForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("saveClaimBtn");
+      btn.disabled = true;
+      btn.textContent = editingId ? "Updating..." : "Saving...";
+      setStatus("");
+
+      const payload = {
+        date: dateEl.value,
+        claimStatus: document.getElementById("claimStatus").value,
+        customerName: document.getElementById("customerName").value.trim(),
+        customerPhone: document.getElementById("customerPhone").value.trim(),
+        mobileModel: document.getElementById("mobileModel").value.trim(),
+        slipNo: document.getElementById("slipNo").value.trim(),
+        imei1: document.getElementById("imei1").value.trim(),
+        imei2: document.getElementById("imei2").value.trim(),
+        companyDistributor: document.getElementById("companyDistributor").value.trim(),
+        issueDetails: document.getElementById("issueDetails").value.trim()
+      };
+
+      try {
+        if (editingId) {
+          await updateDoc(doc(db, "mobile_company_claims", editingId), payload);
+          allClaims = allClaims.map((x) => (x.id === editingId ? { ...x, ...payload } : x));
+          renderClaims(document.getElementById("searchClaim").value);
+          resetFormMode();
+          setStatus("Claim record updated!");
+        } else {
+          const fullPayload = { ...payload, createdAt: Date.now() };
+          const ref = await addDoc(colRef, fullPayload);
+          allClaims = [{ id: ref.id, ...fullPayload }, ...allClaims];
+          renderClaims(document.getElementById("searchClaim").value);
+          resetFormMode();
+          setStatus("Claim record saved!");
+        }
+      } catch (err) {
+        setStatus("Failed to save: " + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = editingId ? "Update Claim" : "Save Claim";
+      }
+    });
+  </script>
+</body>
+</html>
